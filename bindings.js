@@ -79,7 +79,7 @@ function bindings(opts) {
 
   // Get the module root
   if (!opts.module_root) {
-    opts.module_root = exports.getRoot(exports.getFileName());
+    opts.module_root = exports.getRoot(opts.__self || exports.getFileName(undefined, opts.__self));
   }
 
   // Ensure the given bindings name ends with .node
@@ -144,7 +144,8 @@ module.exports = exports = bindings;
  * Optionally accepts an filename argument to skip when searching for the invoking filename
  */
 
-exports.getFileName = function getFileName(calling_file) {
+exports.getFileName = function getFileName(calling_file, self) {
+  self = self || (typeof __filename === 'undefined' ? null : __filename);
   var origPST = Error.prepareStackTrace,
     origSTL = Error.stackTraceLimit,
     dummy = {},
@@ -155,7 +156,7 @@ exports.getFileName = function getFileName(calling_file) {
   Error.prepareStackTrace = function(e, st) {
     for (var i = 0, l = st.length; i < l; i++) {
       fileName = st[i].getFileName();
-      if (fileName !== __filename) {
+      if (fileName !== self) {
         if (calling_file) {
           if (fileName !== calling_file) {
             return;
