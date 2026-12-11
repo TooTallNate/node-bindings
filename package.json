@@ -17,6 +17,17 @@
     "url": "git://github.com/TooTallNate/node-bindings.git"
   },
   "main": "./bindings.js",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "require": "./bindings.js"
+    },
+    "./bindings.js": "./bindings.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
   "bugs": {
     "url": "https://github.com/TooTallNate/node-bindings/issues"
   },
